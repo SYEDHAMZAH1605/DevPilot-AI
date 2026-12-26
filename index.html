@@ -1,14 +1,1123 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a0b0f" />
-    <meta name="description" content="DevPilot AI brings your software development workflow into one focused workspace." />
-    <title>DevPilot AI — Developer Workspace</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f2ea" />
+    <meta
+      name="description"
+      content="Syed Hamzah A. — aspiring Agentic AI Engineer and final-year B.Tech CSE (AI & ML) student."
+    />
+    <title>Syed Hamzah A. — Agentic AI Engineer</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #f5f2ea;
+        --paper-raised: #fcfaf5;
+        --ink: #202c29;
+        --ink-soft: #4d5d58;
+        --line: #d8d9cf;
+        --accent: #09645b;
+        --accent-soft: #e1eee8;
+        --accent-ink: #fffefa;
+        --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+        --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --content: 1080px;
+      }
+
+      html[data-theme="dark"] {
+        color-scheme: dark;
+        --paper: #141d1a;
+        --paper-raised: #1b2723;
+        --ink: #f1f0e8;
+        --ink-soft: #b2beb8;
+        --line: #35433d;
+        --accent: #78c8b6;
+        --accent-soft: #243b35;
+        --accent-ink: #10211d;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 6rem;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        transition: background-color 180ms ease, color 180ms ease;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      a:focus-visible,
+      button:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 4px;
+      }
+
+      .skip-link {
+        position: fixed;
+        z-index: 10;
+        top: 0.75rem;
+        left: 0.75rem;
+        transform: translateY(-160%);
+        padding: 0.65rem 0.9rem;
+        border-radius: 4px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        font-weight: 650;
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      .shell {
+        width: min(var(--content), calc(100% - 3rem));
+        margin-inline: auto;
+      }
+
+      .site-header {
+        position: sticky;
+        z-index: 5;
+        top: 0;
+        border-bottom: 1px solid var(--line);
+        background: color-mix(in srgb, var(--paper) 92%, transparent);
+        backdrop-filter: blur(12px);
+      }
+
+      .header-inner {
+        display: flex;
+        min-height: 76px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.25rem;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.7rem;
+        font-size: 0.93rem;
+        font-weight: 680;
+        letter-spacing: -0.025em;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border: 1px solid var(--accent);
+        border-radius: 50%;
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 0.66rem;
+      }
+
+      .header-actions,
+      .nav-links {
+        display: flex;
+        align-items: center;
+      }
+
+      .header-actions {
+        gap: clamp(0.8rem, 2vw, 1.5rem);
+      }
+
+      .nav-links {
+        gap: clamp(0.8rem, 2vw, 1.5rem);
+      }
+
+      .nav-links a,
+      .footer-links a {
+        color: var(--ink-soft);
+        font-size: 0.82rem;
+        text-decoration: none;
+        transition: color 150ms ease;
+      }
+
+      .nav-links a:hover,
+      .footer-links a:hover {
+        color: var(--accent);
+      }
+
+      .theme-toggle,
+      .menu-toggle {
+        min-height: 38px;
+        padding: 0.45rem 0.72rem;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: transparent;
+        color: var(--ink);
+        cursor: pointer;
+        font: 600 0.76rem var(--mono);
+        transition: border-color 150ms ease, background-color 150ms ease;
+      }
+
+      .theme-toggle:hover,
+      .menu-toggle:hover {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+      }
+
+      .menu-toggle {
+        display: none;
+      }
+
+      main {
+        overflow: hidden;
+      }
+
+      .mono,
+      .eyebrow,
+      .section-kicker,
+      .field-label,
+      .project-type,
+      .entry-period {
+        font-family: var(--mono);
+      }
+
+      .eyebrow,
+      .section-kicker {
+        margin: 0 0 0.8rem;
+        color: var(--accent);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .hero {
+        display: grid;
+        min-height: min(690px, calc(100svh - 76px));
+        grid-template-columns: minmax(0, 1.12fr) minmax(270px, 0.88fr);
+        align-items: center;
+        gap: clamp(3rem, 9vw, 8rem);
+        padding-block: 7rem 6rem;
+      }
+
+      .hero-copy-block {
+        animation: rise-in 500ms ease both;
+      }
+
+      .hero h1 {
+        max-width: 670px;
+        margin: 0;
+        font-size: clamp(3.1rem, 6.3vw, 6.2rem);
+        font-weight: 620;
+        letter-spacing: -0.085em;
+        line-height: 0.98;
+      }
+
+      .hero h1 span {
+        color: var(--accent);
+      }
+
+      .hero-role {
+        margin: 1.5rem 0 0;
+        font-size: clamp(1.05rem, 2vw, 1.28rem);
+        font-weight: 530;
+        letter-spacing: -0.025em;
+      }
+
+      .hero-copy {
+        max-width: 580px;
+        margin: 0.8rem 0 0;
+        color: var(--ink-soft);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.7rem;
+        margin-top: 1.8rem;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+        padding: 0.65rem 1rem;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        font-size: 0.86rem;
+        font-weight: 630;
+        text-decoration: none;
+        transition: transform 150ms ease, background-color 150ms ease, border-color 150ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+      }
+
+      .button-primary {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: var(--accent-ink);
+      }
+
+      .button-primary:hover {
+        background: color-mix(in srgb, var(--accent) 88%, var(--ink));
+      }
+
+      .profile-record {
+        position: relative;
+        padding: 1.3rem 1.4rem 1.4rem;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--paper-raised);
+        box-shadow: 0 14px 34px rgb(32 44 41 / 5%);
+        animation: rise-in 600ms 100ms ease both;
+      }
+
+      .record-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-bottom: 0.9rem;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .record-top p {
+        margin: 0;
+      }
+
+      .record-caption,
+      .record-status,
+      .field-label,
+      .project-type {
+        font-size: 0.68rem;
+        font-weight: 650;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .record-caption {
+        color: var(--ink-soft);
+      }
+
+      .record-status {
+        color: var(--accent);
+      }
+
+      .record-row {
+        display: grid;
+        grid-template-columns: 82px 1fr;
+        gap: 0.75rem;
+        padding-top: 1rem;
+      }
+
+      .record-row + .record-row {
+        margin-top: 0.2rem;
+      }
+
+      .record-row p {
+        margin: 0;
+        font-size: 0.86rem;
+        line-height: 1.5;
+      }
+
+      .record-row .field-label {
+        padding-top: 0.12rem;
+        color: var(--ink-soft);
+      }
+
+      .section {
+        padding-block: 5.5rem;
+        border-top: 1px solid var(--line);
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 2rem;
+        margin-bottom: 2.2rem;
+      }
+
+      .section-heading h2 {
+        margin: 0;
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 620;
+        letter-spacing: -0.065em;
+        line-height: 1.08;
+      }
+
+      .section-intro {
+        max-width: 430px;
+        margin: 0;
+        color: var(--ink-soft);
+        font-size: 0.9rem;
+      }
+
+      .project-list {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .run-card {
+        display: grid;
+        grid-template-columns: minmax(165px, 0.36fr) minmax(0, 1fr);
+        gap: clamp(1.3rem, 4vw, 3.2rem);
+        padding: clamp(1.25rem, 3.4vw, 2rem);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--paper-raised);
+        animation: rise-in 500ms ease both;
+      }
+
+      .run-card:nth-child(2) {
+        animation-delay: 70ms;
+      }
+
+      .run-card:nth-child(3) {
+        animation-delay: 140ms;
+      }
+
+      .run-meta {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.9rem;
+      }
+
+      .project-type {
+        margin: 0;
+        color: var(--accent);
+      }
+
+      .run-title {
+        margin: 0;
+        font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+        font-weight: 620;
+        letter-spacing: -0.045em;
+        line-height: 1.25;
+      }
+
+      .run-result {
+        align-self: flex-start;
+        margin-top: auto;
+        padding: 0.4rem 0.55rem;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        color: var(--ink-soft);
+        font-family: var(--mono);
+        font-size: 0.64rem;
+        letter-spacing: 0.045em;
+        text-transform: uppercase;
+      }
+
+      .run-fields {
+        display: grid;
+        gap: 0.9rem;
+      }
+
+      .run-field {
+        display: grid;
+        grid-template-columns: 72px minmax(0, 1fr);
+        gap: 0.9rem;
+      }
+
+      .run-field + .run-field {
+        padding-top: 0.85rem;
+        border-top: 1px dashed var(--line);
+      }
+
+      .run-field p {
+        margin: 0;
+        color: var(--ink-soft);
+        font-size: 0.88rem;
+      }
+
+      .run-field .field-label {
+        padding-top: 0.15rem;
+        color: var(--accent);
+        font-size: 0.65rem;
+      }
+
+      .tool-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .tool-list li {
+        padding: 0.2rem 0.48rem;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        color: var(--ink-soft);
+        font-family: var(--mono);
+        font-size: 0.68rem;
+      }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+      }
+
+      .skill-group {
+        padding: 1.2rem 1.3rem;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--paper-raised);
+      }
+
+      .skill-group h3 {
+        margin: 0 0 0.45rem;
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        font-weight: 650;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .skill-group p {
+        margin: 0;
+        color: var(--ink-soft);
+        font-size: 0.88rem;
+      }
+
+      .entry-card {
+        padding: clamp(1.3rem, 4vw, 2rem);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--paper-raised);
+      }
+
+      .entry-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.45rem 1rem;
+      }
+
+      .entry-header h3 {
+        margin: 0;
+        font-size: 1.2rem;
+        font-weight: 630;
+        letter-spacing: -0.035em;
+      }
+
+      .entry-period {
+        color: var(--accent);
+        font-size: 0.72rem;
+      }
+
+      .entry-subtitle {
+        margin: 0.35rem 0 1rem;
+        color: var(--ink-soft);
+        font-size: 0.89rem;
+      }
+
+      .entry-points {
+        display: grid;
+        gap: 0.45rem;
+        margin: 0;
+        padding-left: 1.1rem;
+        color: var(--ink-soft);
+        font-size: 0.89rem;
+      }
+
+      .entry-points li::marker {
+        color: var(--accent);
+      }
+
+      .education-card {
+        display: grid;
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+        gap: 2rem;
+      }
+
+      .education-main h3 {
+        margin: 0;
+        font-size: 1.15rem;
+        font-weight: 630;
+        letter-spacing: -0.035em;
+      }
+
+      .education-main p {
+        margin: 0.35rem 0 0;
+        color: var(--ink-soft);
+        font-size: 0.88rem;
+      }
+
+      .certification-list {
+        display: grid;
+        gap: 0.55rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .certification-list li {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-bottom: 0.55rem;
+        border-bottom: 1px solid var(--line);
+        font-size: 0.82rem;
+      }
+
+      .certification-list span {
+        flex: 0 0 auto;
+        color: var(--ink-soft);
+        font-family: var(--mono);
+        font-size: 0.67rem;
+      }
+
+      .contact-panel {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 2rem;
+        padding: clamp(1.6rem, 5vw, 3rem);
+        border: 1px solid var(--accent);
+        border-radius: 8px;
+        background: var(--accent-soft);
+      }
+
+      .contact-panel h2 {
+        margin: 0;
+        font-size: clamp(2rem, 4vw, 3.1rem);
+        font-weight: 620;
+        letter-spacing: -0.065em;
+        line-height: 1.08;
+      }
+
+      .contact-panel p {
+        margin: 0.7rem 0 0;
+        color: var(--ink-soft);
+      }
+
+      .contact-links {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.55rem;
+      }
+
+      .contact-links a {
+        color: var(--ink);
+        font-size: 0.87rem;
+        text-decoration-color: var(--accent);
+        text-underline-offset: 4px;
+      }
+
+      .contact-links a:hover {
+        color: var(--accent);
+      }
+
+      .site-footer {
+        display: flex;
+        min-height: 76px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        border-top: 1px solid var(--line);
+        color: var(--ink-soft);
+        font-size: 0.76rem;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 1rem;
+      }
+
+      @keyframes rise-in {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 800px) {
+        .shell {
+          width: min(100% - 2rem, var(--content));
+        }
+
+        .header-inner {
+          min-height: 68px;
+        }
+
+        .header-actions {
+          gap: 0.5rem;
+        }
+
+        .menu-toggle {
+          display: inline-flex;
+          align-items: center;
+        }
+
+        .nav-links {
+          position: absolute;
+          top: calc(100% + 1px);
+          right: 0;
+          left: 0;
+          display: none;
+          align-items: stretch;
+          gap: 0;
+          padding: 0.4rem 1rem 1rem;
+          border-bottom: 1px solid var(--line);
+          background: var(--paper);
+        }
+
+        .nav-links.is-open {
+          display: flex;
+          flex-direction: column;
+        }
+
+        .nav-links a {
+          padding: 0.7rem 0.3rem;
+        }
+
+        .hero {
+          min-height: auto;
+          grid-template-columns: 1fr;
+          gap: 2.3rem;
+          padding-block: 5rem 4.2rem;
+        }
+
+        .profile-record {
+          max-width: 560px;
+        }
+
+        .section {
+          padding-block: 4.2rem;
+        }
+
+        .section-heading {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 0.7rem;
+        }
+
+        .run-card {
+          grid-template-columns: 1fr;
+          gap: 1.3rem;
+        }
+
+        .run-meta {
+          display: grid;
+          grid-template-columns: 1fr auto;
+          align-items: center;
+          gap: 0.4rem 1rem;
+        }
+
+        .project-type {
+          grid-column: 1 / -1;
+        }
+
+        .run-result {
+          grid-column: 2;
+          grid-row: 2;
+          margin: 0;
+        }
+
+        .contact-panel {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .brand {
+          gap: 0.5rem;
+          font-size: 0.83rem;
+        }
+
+        .brand-mark {
+          width: 31px;
+          height: 31px;
+        }
+
+        .theme-toggle,
+        .menu-toggle {
+          min-height: 36px;
+          padding-inline: 0.55rem;
+          font-size: 0.66rem;
+        }
+
+        .hero h1 {
+          font-size: clamp(2.6rem, 12vw, 3.75rem);
+        }
+
+        .record-row {
+          grid-template-columns: 70px 1fr;
+        }
+
+        .skills-grid,
+        .education-card {
+          grid-template-columns: 1fr;
+        }
+
+        .education-card {
+          gap: 1.4rem;
+        }
+
+        .certification-list li {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 0.1rem;
+        }
+
+        .site-footer {
+          align-items: flex-start;
+          flex-direction: column;
+          justify-content: center;
+          padding-block: 1rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="#intro" aria-label="Syed Hamzah A., home">
+          <span class="brand-mark" aria-hidden="true">SH</span>
+          <span>Syed Hamzah A.</span>
+        </a>
+        <div class="header-actions">
+          <nav class="nav-links" id="site-navigation" aria-label="Main navigation">
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#experience">Experience</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <button class="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="site-navigation"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="shell hero" id="intro" aria-labelledby="intro-title">
+        <div class="hero-copy-block">
+          <p class="eyebrow">Profile / Agentic AI Engineer</p>
+          <h1 id="intro-title">Syed Hamzah <span>A.</span></h1>
+          <p class="hero-role">Aspiring Agentic AI Engineer</p>
+          <p class="hero-copy">
+            Final-year B.Tech CSE (AI &amp; ML) student, graduating in 2027 and seeking an
+            entry-level Agentic AI Engineer role. Built a retrieval-augmented generation
+            pipeline and worked with Python APIs using FastAPI and Flask.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="mailto:syedhamzah1605@gmail.com">Get in touch</a>
+            <a class="button" href="#projects">View project log</a>
+          </div>
+        </div>
+        <aside class="profile-record" aria-label="Profile summary">
+          <div class="record-top">
+            <p class="record-caption">Profile record</p>
+            <p class="record-status">Seeking entry-level role</p>
+          </div>
+          <div class="record-row">
+            <p class="field-label">Education</p>
+            <p>B.Tech CSE (AI &amp; ML), expected 2027</p>
+          </div>
+          <div class="record-row">
+            <p class="field-label">Built</p>
+            <p>Retrieval-augmented generation pipeline with LangChain, Sentence Transformers, and FAISS</p>
+          </div>
+          <div class="record-row">
+            <p class="field-label">Backend</p>
+            <p>Python APIs with FastAPI and Flask</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section" id="projects" aria-labelledby="projects-title">
+        <div class="shell">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Project logs / Completed work</p>
+              <h2 id="projects-title">Projects</h2>
+            </div>
+            <p class="section-intro">
+              Each entry records the task, steps, tools, and result from the supplied project
+              descriptions.
+            </p>
+          </div>
+          <div class="project-list">
+            <article class="run-card">
+              <div class="run-meta">
+                <p class="project-type">LLM applications</p>
+                <h3 class="run-title">AI Student Summarizer</h3>
+                <span class="run-result">Full-stack app contribution</span>
+              </div>
+              <div class="run-fields">
+                <div class="run-field">
+                  <span class="field-label">Problem</span>
+                  <p>Summarize uploaded study documents and answer questions about them.</p>
+                </div>
+                <div class="run-field">
+                  <span class="field-label">Steps</span>
+                  <p>
+                    Built a retrieval-augmented generation pipeline with sentence-transformer
+                    embeddings and FAISS vector search. Contributed to the React and FastAPI app;
+                    debugged document uploads and API connectivity.
+                  </p>
+                </div>
+                <div class="run-field">
+                  <span class="field-label">Tools</span>
+                  <ul class="tool-list" aria-label="Technologies used">
+                    <li>React</li><li>Python</li><li>FastAPI</li><li>LangChain</li><li>FAISS</li>
+                    <li>Sentence Transformers</li>
+                  </ul>
+                </div>
+                <div class="run-field">
+                  <span class="field-label">Result</span>
+                  <p>
+                    Contributed to a full-stack app that summarizes uploaded study documents
+                    and answers questions about them.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article class="run-card">
+              <div class="run-meta">
+                <p class="project-type">Cloud &amp; machine learning</p>
+                <h3 class="run-title">Cloud-hosted ML Prediction API</h3>
+                <span class="run-result">Prediction workflow served by API</span>
+              </div>
+              <div class="run-fields">
+                <div class="run-field">
+                  <span class="field-label">Problem</span>
+                  <p>Serve a machine-learning prediction workflow.</p>
+                </div>
+                <div class="run-field">
+                  <span class="field-label">Steps</span>
+                  <p>
+                    Developed a Flask REST API and applied cloud deployment and object storage
+                    using AWS EC2 and S3.
+                  </p>
+                </div>
+                <div class="run-field">
+                  <span class="field-label">Tools</span>
+                  <ul class="tool-list" aria-label="Technologies used">
+                    <li>Python</li><li>Flask</li><li>AWS EC2</li><li>AWS S3</li>
+                  </ul>
+                </div>
+                <div class="run-field">
+                  <span class="field-label">Result</span>
+                  <p>A Flask REST API serving a machine-learning prediction workflow.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="run-card">
+              <div class="run-meta">
+                <p class="project-type">Natural language processing</p>
+                <h3 class="run-title">NLP Sentiment Analysis Web App</h3>
+                <span class="run-result">Sentiment model in browser interface</span>
+              </div>
+              <div class="run-fields">
+                <div class="run-field">
+                  <span class="field-label">Problem</span>
+                  <p>Serve a sentiment model through a browser interface.</p>
+                </div>
+                <div class="run-field">
+                  <span class="field-label">Steps</span>
+                  <p>Built a Flask web app serving a Scikit-learn sentiment model.</p>
+                </div>
+                <div class="run-field">
+                  <span class="field-label">Tools</span>
+                  <ul class="tool-list" aria-label="Technologies used">
+                    <li>Python</li><li>Flask</li><li>Scikit-learn</li>
+                  </ul>
+                </div>
+                <div class="run-field">
+                  <span class="field-label">Result</span>
+                  <p>A browser interface serving the Scikit-learn sentiment model.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="skills" aria-labelledby="skills-title">
+        <div class="shell">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Tools &amp; technologies</p>
+              <h2 id="skills-title">Skills</h2>
+            </div>
+          </div>
+          <div class="skills-grid">
+            <article class="skill-group">
+              <h3>LLM applications</h3>
+              <p>LangChain, retrieval-augmented generation, FAISS, Sentence Transformers, NLP</p>
+            </article>
+            <article class="skill-group">
+              <h3>Backend</h3>
+              <p>Python, FastAPI, Flask, REST APIs, SQL</p>
+            </article>
+            <article class="skill-group">
+              <h3>Machine learning</h3>
+              <p>TensorFlow, Keras, PyTorch, Scikit-learn, Pandas, NumPy</p>
+            </article>
+            <article class="skill-group">
+              <h3>Cloud &amp; tools</h3>
+              <p>AWS (EC2, S3), Docker, Git</p>
+            </article>
+            <article class="skill-group">
+              <h3>Other languages</h3>
+              <p>Java, C++, JavaScript</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="experience" aria-labelledby="experience-title">
+        <div class="shell">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Professional experience</p>
+              <h2 id="experience-title">Experience</h2>
+            </div>
+          </div>
+          <article class="entry-card">
+            <div class="entry-header">
+              <h3>Software Engineering Intern</h3>
+              <span class="entry-period">2 months · On-site</span>
+            </div>
+            <p class="entry-subtitle">Ezee Notes</p>
+            <ul class="entry-points">
+              <li>Worked with team members on assigned engineering tasks in a professional development environment.</li>
+              <li>Diagnosed and resolved technical problems using a structured approach.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="education" aria-labelledby="education-title">
+        <div class="shell">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Academic background</p>
+              <h2 id="education-title">Education</h2>
+            </div>
+          </div>
+          <article class="entry-card education-card">
+            <div class="education-main">
+              <h3>B.Tech, Computer Science and Engineering (AI &amp; ML)</h3>
+              <p>Presidency University, Bengaluru</p>
+              <p>Expected 2027</p>
+            </div>
+            <div>
+              <p class="field-label">Certifications</p>
+              <ul class="certification-list">
+                <li>Introduction to Large Language Models <span>NPTEL</span></li>
+                <li>Mathematical Foundations of Machine Learning <span>NPTEL</span></li>
+                <li>Oracle Cloud Infrastructure Architect Associate <span>Oracle</span></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="contact" aria-labelledby="contact-title">
+        <div class="shell">
+          <div class="contact-panel">
+            <div>
+              <p class="section-kicker">Contact / End of log</p>
+              <h2 id="contact-title">Let’s connect.</h2>
+              <p>Seeking an entry-level Agentic AI Engineer role.</p>
+            </div>
+            <div class="contact-links">
+              <a href="mailto:syedhamzah1605@gmail.com">syedhamzah1605@gmail.com</a>
+              <a href="https://github.com/SYEDHAMZAH1605" target="_blank" rel="noreferrer">GitHub</a>
+              <a href="https://linkedin.com/in/syed-hamzah/" target="_blank" rel="noreferrer">LinkedIn</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="shell site-footer">
+      <span>Syed Hamzah A. · Agentic AI Engineer</span>
+      <div class="footer-links">
+        <a href="https://github.com/SYEDHAMZAH1605" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/syed-hamzah/" target="_blank" rel="noreferrer">LinkedIn</a>
+      </div>
+    </footer>
+
+    <script>
+      const root = document.documentElement;
+      const themeButton = document.querySelector(".theme-toggle");
+      const menuButton = document.querySelector(".menu-toggle");
+      const navigation = document.querySelector("#site-navigation");
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+
+      themeButton.addEventListener("click", () => {
+        const isDark = root.dataset.theme !== "dark";
+        root.dataset.theme = isDark ? "dark" : "light";
+        themeButton.textContent = isDark ? "Light mode" : "Dark mode";
+        themeButton.setAttribute("aria-pressed", String(isDark));
+        themeColor.content = isDark ? "#141d1a" : "#f5f2ea";
+      });
+
+      menuButton.addEventListener("click", () => {
+        const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
+        menuButton.setAttribute("aria-expanded", String(!isExpanded));
+        navigation.classList.toggle("is-open", !isExpanded);
+      });
+
+      navigation.addEventListener("click", (event) => {
+        if (event.target.closest("a")) {
+          menuButton.setAttribute("aria-expanded", "false");
+          navigation.classList.remove("is-open");
+        }
+      });
+    </script>
   </body>
 </html>
